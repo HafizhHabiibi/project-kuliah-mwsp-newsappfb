@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "37057858726",
+    "project_id": "flutter-mwsp-portalberita1",
+    "storage_bucket": "flutter-mwsp-portalberita1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:37057858726:android:1c783fcef89182bb32f867",
+        "android_client_info": {
+          "package_name": "com.example.flutter_tugas_pob_firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9FnrGxV2s1F1S6OKfsm5oBNXGEN8EOVc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
