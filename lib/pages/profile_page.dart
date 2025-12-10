@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../services/users_service.dart';
 import 'login_page.dart';
 import 'edit_profile_page.dart';
+import 'home_page.dart'; // ← TAMBAHKAN INI
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -26,11 +27,11 @@ class ProfilePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text("Profile"),
 
-        // ➤ TOMBOL BACK KE HOMEPAGE
+        // ➤ TOMBOL BACK KE News
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context); // kembali ke halaman sebelumnya
+            Navigator.pop(context);
           },
         ),
 
@@ -38,9 +39,11 @@ class ProfilePage extends StatelessWidget {
           IconButton(
             onPressed: () async {
               await FirebaseAuth.instance.signOut();
+
+              // ➤ SETELAH LOGOUT → KE News
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (_) => const LoginPage()),
+                MaterialPageRoute(builder: (_) => const NewsHomePage()),
                 (route) => false,
               );
             },
