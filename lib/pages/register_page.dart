@@ -19,7 +19,7 @@ class _RegisterPageState extends State<RegisterPage> {
     setState(() => loading = true);
 
     try {
-      // 1. Register user di Firebase Auth
+      // 1. Register user
       UserCredential userCred = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(
             email: emailC.text.trim(),
@@ -39,7 +39,7 @@ class _RegisterPageState extends State<RegisterPage> {
             "createdAt": DateTime.now(),
           });
 
-      // 3. Pergi ke halaman Profile
+      // 3. Masuk ke ProfilePage
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const ProfilePage()),
@@ -47,7 +47,7 @@ class _RegisterPageState extends State<RegisterPage> {
     } on FirebaseAuthException catch (e) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(e.message!)));
+      ).showSnackBar(SnackBar(content: Text(e.message ?? "Register gagal")));
     }
 
     setState(() => loading = false);
@@ -56,27 +56,92 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Register")),
+      appBar: AppBar(
+        title: const Text("Register"),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const Text(
+              "Selamat Datang!",
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 8),
+            Text(
+              "Daftar untuk mulai menggunakan aplikasi",
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
+
+            const SizedBox(height: 30),
+
+            // EMAIL FIELD
             TextField(
               controller: emailC,
-              decoration: const InputDecoration(labelText: "Email"),
+              decoration: InputDecoration(
+                labelText: "Email",
+                filled: true,
+                fillColor: Colors.grey.shade100,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide.none,
+                ),
+              ),
             ),
+
+            const SizedBox(height: 15),
+
+            // PASSWORD FIELD
             TextField(
               controller: passC,
               obscureText: true,
-              decoration: const InputDecoration(labelText: "Password"),
+              decoration: InputDecoration(
+                labelText: "Password",
+                filled: true,
+                fillColor: Colors.grey.shade100,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide.none,
+                ),
+              ),
             ),
-            const SizedBox(height: 20),
 
-            ElevatedButton(
-              onPressed: loading ? null : register,
-              child: loading
-                  ? const CircularProgressIndicator()
-                  : const Text("Register"),
+            const SizedBox(height: 25),
+
+            // REGISTER BUTTON
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: ElevatedButton(
+                onPressed: loading ? null : register,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.black,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                child: loading
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text("Register", style: TextStyle(fontSize: 16)),
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            Center(
+              child: Text(
+                "Dengan mendaftar, Anda setuju dengan ketentuan kami.",
+                style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                textAlign: TextAlign.center,
+              ),
             ),
           ],
         ),
