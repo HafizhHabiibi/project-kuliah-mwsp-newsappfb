@@ -34,27 +34,30 @@ class _EditProfilePageState extends State<EditProfilePage> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            // FOTO
+            // FOTO REALTIME PREVIEW
             CircleAvatar(
               radius: 60,
-              backgroundImage:
-                  (widget.data['photoUrl'] != null &&
-                      widget.data['photoUrl'].toString().isNotEmpty)
-                  ? NetworkImage(widget.data['photoUrl'])
+              backgroundImage: (_photoUrlC.text.isNotEmpty)
+                  ? NetworkImage(_photoUrlC.text)
                   : const AssetImage("assets/default_profile.png")
                         as ImageProvider,
+              onBackgroundImageError: (_, __) {},
             ),
 
             const SizedBox(height: 20),
 
-            // PHOTO URL
+            // PHOTO URL INPUT
             TextField(
               controller: _photoUrlC,
               decoration: const InputDecoration(
                 labelText: "Photo URL",
                 border: OutlineInputBorder(),
               ),
+              onChanged: (value) {
+                setState(() {});
+              },
             ),
+
             const SizedBox(height: 15),
 
             // USERNAME
@@ -76,9 +79,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 border: OutlineInputBorder(),
               ),
             ),
+
             const SizedBox(height: 20),
 
-            // BUTTON UPDATE
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
