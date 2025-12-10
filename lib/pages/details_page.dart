@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import '../pages/login_page.dart';
+import '../pages/home_page.dart';
+import '../pages/bookmark_page.dart';
+import '../pages/profile_page.dart';
+
 import 'media_profile_page.dart';
 
 class NewsDetailPage extends StatefulWidget {
@@ -11,7 +17,56 @@ class NewsDetailPage extends StatefulWidget {
 }
 
 class _NewsDetailPageState extends State<NewsDetailPage> {
-  int _selectedIndex = 0;
+  // ⬅ Index aktif untuk ikon VIDEO
+  int _selectedIndex = 1;
+
+  void _onNavTap(int index) {
+    final user = FirebaseAuth.instance.currentUser;
+
+    setState(() => _selectedIndex = index);
+
+    switch (index) {
+      case 0: // HOME
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (_) => const NewsHomePage()),
+          (route) => false,
+        );
+        break;
+
+      case 1:
+        // STAY DI HALAMAN INI
+        break;
+
+      case 2: // BOOKMARK
+        if (user == null) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const LoginPage()),
+          );
+        } else {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const BookmarkPage()),
+          );
+        }
+        break;
+
+      case 3: // PROFILE
+        if (user == null) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const LoginPage()),
+          );
+        } else {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const ProfilePage()),
+          );
+        }
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +96,6 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                     },
                   ),
 
-                  // 🔙 Tombol back
                   Positioned(
                     top: 12,
                     left: 8,
@@ -51,7 +105,6 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                     ),
                   ),
 
-                  // 🔹 Bookmark dan Share
                   Positioned(
                     top: 12,
                     right: 8,
@@ -80,7 +133,6 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // 🔹 Baris sumber berita + tombol follow
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -149,7 +201,6 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
 
                     const SizedBox(height: 14),
 
-                    // 🔹 Judul berita
                     Text(
                       news['title'] ?? '',
                       style: const TextStyle(
@@ -157,9 +208,9 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
+
                     const SizedBox(height: 8),
 
-                    // 🔹 Waktu dan kategori
                     Row(
                       children: [
                         const Icon(
@@ -191,7 +242,6 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
 
                     const SizedBox(height: 16),
 
-                    // 🔹 Subjudul kecil
                     const Text(
                       "We’re gonna go hard",
                       style: TextStyle(
@@ -202,7 +252,6 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
 
                     const SizedBox(height: 8),
 
-                    // 🔹 Paragraf pembuka
                     Text(
                       news['content'] ??
                           "This article provides insights into the latest developments and updates related to the topic.",
@@ -211,7 +260,6 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
 
                     const SizedBox(height: 16),
 
-                    // 🔹 Gambar kedua
                     Stack(
                       children: [
                         ClipRRect(
@@ -273,10 +321,7 @@ class _NewsDetailPageState extends State<NewsDetailPage> {
       // 🔹 Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() => _selectedIndex = index);
-          // di sini bisa diarahkan ke halaman lain jika ingin
-        },
+        onTap: _onNavTap,
         selectedItemColor: Colors.blue,
         unselectedItemColor: Colors.grey,
         showSelectedLabels: false,
