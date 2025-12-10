@@ -83,7 +83,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ===== SEARCH BAR (Grid Mode) =====
             if (isGridView)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -116,7 +115,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                 ),
               ),
 
-            // ===== CATEGORY TITLE =====
             if (!isGridView)
               Padding(
                 padding: const EdgeInsets.symmetric(
@@ -147,7 +145,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                 ),
               ),
 
-            // ===== CATEGORY SELECTOR =====
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: CategorySelector(
@@ -165,7 +162,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
               ),
             ),
 
-            // ===== NEWS LIST / GRID =====
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -178,7 +174,7 @@ class _NewsHomePageState extends State<NewsHomePage> {
         ),
       ),
 
-      // ===== BOTTOM NAVIGATION =====
+      // ===== BOTTOM NAVBAR =====
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.white,
         selectedItemColor: Colors.blue,
@@ -188,17 +184,21 @@ class _NewsHomePageState extends State<NewsHomePage> {
         currentIndex: _currentIndex,
 
         onTap: (index) {
-          setState(() => _currentIndex = index);
+          // ================================
+          // FIX PENTING DISINI
+          // ================================
+          if (index == 0 || index == 1) {
+            // Tab normal → ubah selected index
+            setState(() => _currentIndex = index);
+          }
 
-          if (index == 0) {
-            // Home
-          } else if (index == 1) {
-            // Video (kosong dulu)
-          } else if (index == 2) {
-            // Bookmark (hanya user login)
+          if (index == 2) {
+            // Bookmark → halaman baru
             _openProtectedPage(const BookmarkPage());
-          } else if (index == 3) {
-            // Profile (hanya user login)
+          }
+
+          if (index == 3) {
+            // Profile → halaman baru
             _openProtectedPage(const ProfilePage());
           }
         },
@@ -222,7 +222,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
     );
   }
 
-  // ===== GRID VIEW =====
   Widget buildGridView(List<Map<String, String>> newsList) {
     return GridView.builder(
       itemCount: newsList.length,
@@ -247,7 +246,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
     );
   }
 
-  // ===== LIST VIEW =====
   Widget buildListView(List<Map<String, String>> newsList) {
     return ListView.builder(
       itemCount: newsList.length,
