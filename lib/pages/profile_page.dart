@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../services/users_service.dart';
 import 'login_page.dart';
 import 'edit_profile_page.dart';
-import 'home_page.dart'; // ← TAMBAHKAN INI
+import 'home_page.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -12,7 +12,6 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
 
-    // Kalau belum login → redirect ke login
     if (user == null) {
       Future.microtask(() {
         Navigator.pushReplacement(
@@ -27,7 +26,6 @@ class ProfilePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text("Profile"),
 
-        // ➤ TOMBOL BACK KE News
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
@@ -40,7 +38,6 @@ class ProfilePage extends StatelessWidget {
             onPressed: () async {
               await FirebaseAuth.instance.signOut();
 
-              // ➤ SETELAH LOGOUT → KE News
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (_) => const NewsHomePage()),
@@ -69,15 +66,16 @@ class ProfilePage extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                // FOTO PROFIL
+                // FOTO PROFIL + HANDLING ERROR
                 CircleAvatar(
                   radius: 60,
                   backgroundImage:
-                      (data['photoUrl'] != null &&
-                          data['photoUrl'].toString().isNotEmpty)
+                      data['photoUrl'] != null &&
+                          data['photoUrl'].toString().isNotEmpty
                       ? NetworkImage(data['photoUrl'])
                       : const AssetImage("assets/default_profile.png")
                             as ImageProvider,
+                  onBackgroundImageError: (_, __) {},
                 ),
 
                 const SizedBox(height: 20),
@@ -112,7 +110,7 @@ class ProfilePage extends StatelessWidget {
 
                 const SizedBox(height: 30),
 
-                // BUTTON EDIT PROFILE
+                // EDIT PROFILE
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
