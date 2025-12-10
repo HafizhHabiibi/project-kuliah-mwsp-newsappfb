@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../data/dummy_data.dart';
 import '../widgets/news_card.dart';
 import '../widgets/category_selector.dart';
@@ -22,7 +23,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
   int _currentIndex = 0;
 
-  // CEK LOGIN DULU SEBELUM MASUK HALAMAN PROTECTED
   void _openProtectedPage(Widget page) {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -54,7 +54,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
     return Scaffold(
       backgroundColor: Colors.white,
 
-      // ===== APP BAR =====
       appBar: !isGridView
           ? AppBar(
               backgroundColor: Colors.white,
@@ -67,18 +66,76 @@ class _NewsHomePageState extends State<NewsHomePage> {
                 ),
               ),
               actions: [
-                IconButton(
-                  icon: const Icon(
-                    Icons.notifications_none,
-                    color: Colors.black,
-                  ),
-                  onPressed: () {},
+                Builder(
+                  builder: (context) {
+                    final user = FirebaseAuth.instance.currentUser;
+
+                    // Jika belum login → tampilkan icon notifikasi
+                    if (user == null) {
+                      return IconButton(
+                        icon: const Icon(
+                          Icons.notifications_none,
+                          color: Colors.black,
+                        ),
+                        onPressed: () {},
+                      );
+                    }
+
+                    // Jika sudah login → tampilkan foto profil + username
+                    final photoUrl = user.photoURL;
+                    final displayName =
+                        user.displayName ?? user.email!.split('@')[0];
+
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 16),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(50),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ProfilePage(),
+                            ),
+                          );
+                        },
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 16,
+                              backgroundColor: Colors.grey.shade300,
+                              backgroundImage:
+                                  (photoUrl != null && photoUrl.isNotEmpty)
+                                  ? NetworkImage(photoUrl)
+                                  : null,
+                              child: (photoUrl == null || photoUrl.isEmpty)
+                                  ? Text(
+                                      displayName[0].toUpperCase(),
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                      ),
+                                    )
+                                  : null,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              displayName,
+                              style: const TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ],
             )
           : null,
 
-      // ===== BODY =====
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -174,7 +231,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
         ),
       ),
 
-      // ===== BOTTOM NAVBAR =====
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.white,
         selectedItemColor: Colors.blue,
@@ -184,21 +240,15 @@ class _NewsHomePageState extends State<NewsHomePage> {
         currentIndex: _currentIndex,
 
         onTap: (index) {
-          // ================================
-          // FIX PENTING DISINI
-          // ================================
           if (index == 0 || index == 1) {
-            // Tab normal → ubah selected index
             setState(() => _currentIndex = index);
           }
 
           if (index == 2) {
-            // Bookmark → halaman baru
             _openProtectedPage(const BookmarkPage());
           }
 
           if (index == 3) {
-            // Profile → halaman baru
             _openProtectedPage(const ProfilePage());
           }
         },
